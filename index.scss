@@ -1,0 +1,30 @@
+/* Applied to every Seelen widget. Colours are Seelen tokens, so Dark/Light follows Windows
+   and the accent follows Settings > Personalization > Colors (pick blue for the macOS look). */
+:root {
+  --mac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mac-press: 100ms;
+  --mac-panel: 160ms;
+  --mac-border: var(--color-gray-200);
+  transition: opacity var(--mac-panel) var(--mac-ease);
+}
+
+/* GPU: no live blur anywhere. */
+*, *::before, *::after {
+  backdrop-filter: none !important;
+}
+
+/* Popups: opaque, 1px border, no shadow. */
+.slu-std-popover {
+  background-color: var(--slu-std-bg-color);
+  border: 1px solid var(--mac-border);
+  border-radius: var(--radius-m);
+  box-shadow: none;
+}
+
+button[data-skin] {
+  transition: opacity var(--mac-press) var(--mac-ease), transform var(--mac-press) var(--mac-ease);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
