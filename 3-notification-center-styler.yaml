@@ -1,0 +1,28 @@
+# Windows 11 Notification Center Styler - notifications, calendar, quick settings, toasts, jump lists.
+theme: ''
+styleConstants:
+  - 'MacSurface=<SolidColorBrush Color="{ThemeResource MacSurfaceColor}"/>'
+  - 'MacBorder=<SolidColorBrush Color="{ThemeResource MacBorderColor}"/>'
+controlStyles:
+  - target: 'Grid#NotificationCenterGrid, Grid#CalendarCenterGrid, Grid#ControlCenterRegion, Grid#MediaTransportControlsRegion'
+    styles:
+      - 'Background:=$MacSurface'
+      - 'BorderBrush:=$MacBorder'
+      - 'BorderThickness=1'
+      - 'CornerRadius=12'
+  - target: 'Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2'
+    styles:
+      - 'Background:=$MacSurface'
+      - 'BorderBrush:=$MacBorder'
+      - 'BorderThickness=1'
+      - 'CornerRadius=12'
+  - target: 'Border#JumpListRestyledAcrylic'
+    styles:
+      - 'Background:=$MacSurface'
+      - 'BorderBrush:=$MacBorder'
+      - 'BorderThickness=1'
+themeResourceVariables:
+  - 'MacSurfaceColor@Dark=#FF1E1E20'
+  - 'MacSurfaceColor@Light=#FFF2F2F4'
+  - 'MacBorderColor@Dark=#FF3A3A3D'
+  - 'MacBorderColor@Light=#FFD1D1D6'

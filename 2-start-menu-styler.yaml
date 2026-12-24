@@ -1,0 +1,29 @@
+# Windows 11 Start Menu Styler - Start and Search. Solid fill, 1px border, no drop shadow.
+theme: ''
+styleConstants:
+  - 'MacSurface=<SolidColorBrush Color="{ThemeResource MacSurfaceColor}"/>'
+  - 'MacBorder=<SolidColorBrush Color="{ThemeResource MacBorderColor}"/>'
+controlStyles:
+  - target: 'Border#AcrylicBorder'
+    styles:
+      - 'Background:=$MacSurface'
+      - 'BorderBrush:=$MacBorder'
+      - 'BorderThickness=1'
+      - 'CornerRadius=12'
+  - target: 'Border#AppBorder, Border#AccentAppBorder'
+    styles:
+      - 'Background:=$MacSurface'
+      - 'BorderBrush:=$MacBorder'
+      - 'BorderThickness=1'
+      - 'CornerRadius=12'
+  - target: 'Border#AcrylicOverlay'
+    styles:
+      - 'Background=Transparent'
+  - target: 'Border#StartDropShadow'
+    styles:
+      - 'Visibility=Collapsed'
+themeResourceVariables:
+  - 'MacSurfaceColor@Dark=#FF1E1E20'
+  - 'MacSurfaceColor@Light=#FFF2F2F4'
+  - 'MacBorderColor@Dark=#FF3A3A3D'
+  - 'MacBorderColor@Light=#FFD1D1D6'

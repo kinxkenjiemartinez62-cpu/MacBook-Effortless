@@ -1,0 +1,25 @@
+# Windows 11 Taskbar Styler - used by the Lite layout only (Full hides the taskbar).
+# Starts from the built-in DockLike theme and swaps its acrylic for solid colours.
+# No screen size or scale anywhere: XAML units are device-independent and scale per monitor.
+theme: DockLike
+styleConstants:
+  - 'DockBackground=<SolidColorBrush Color="{ThemeResource MacSurfaceColor}"/>'
+controlStyles:
+  - target: 'Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid'
+    styles:
+      - 'CornerRadius=14,14,0,0'
+      - 'BorderThickness=1'
+      - 'BorderBrush:=<SolidColorBrush Color="{ThemeResource MacBorderColor}"/>'
+  - target: 'Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill'
+    styles:
+      - 'Fill:=<SolidColorBrush Color="{ThemeResource MacSurfaceColor}"/>'
+  - target: 'Border#OverflowFlyoutBackgroundBorder'
+    styles:
+      - 'Background:=<SolidColorBrush Color="{ThemeResource MacSurfaceColor}"/>'
+      - 'BorderBrush:=<SolidColorBrush Color="{ThemeResource MacBorderColor}"/>'
+      - 'BorderThickness=1'
+themeResourceVariables:
+  - 'MacSurfaceColor@Dark=#FF1E1E20'
+  - 'MacSurfaceColor@Light=#FFF2F2F4'
+  - 'MacBorderColor@Dark=#FF3A3A3D'
+  - 'MacBorderColor@Light=#FFD1D1D6'
