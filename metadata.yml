@@ -1,0 +1,15 @@
+id: "@local/lite-mac"
+
+metadata:
+  displayName: Lite Mac
+  description: Flat, solid, low-overhead macOS-style menu bar and dock.
+  tags:
+    - toolbar
+    - weg
+
+# Only the two always-visible widgets are restyled.
+styles:
+  "@seelen/fancy-toolbar": !include styles/toolbar.scss
+  "@seelen/weg": !include styles/weg.scss
+
+sharedStyles: !include shared/index.scss
