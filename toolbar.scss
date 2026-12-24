@@ -1,0 +1,34 @@
+/* macOS-style menu bar. Height comes from the toolbar settings, everything here is relative. */
+.ft-bar {
+  background-color: var(--slu-std-bg-color);
+  box-shadow: none;
+
+  &.top {
+    border-bottom: 1px solid var(--mac-border);
+  }
+
+  &.bottom {
+    border-top: 1px solid var(--mac-border);
+  }
+}
+
+/* Compositor-only properties, short durations. */
+.ft-bar-item,
+.ft-bar-item-badge {
+  transition: opacity var(--mac-press) var(--mac-ease), scale var(--mac-press) var(--mac-ease),
+    transform var(--mac-press) var(--mac-ease);
+}
+
+.ft-bar-item.ft-bar-item-clickable {
+  border-radius: 0.375em;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* CPU: no endless blinking; keep a static highlight instead. */
+.ft-bar-item-content button[data-blinking="true"] {
+  animation: none;
+  background-color: var(--slu-std-ui-selected-overlay);
+}

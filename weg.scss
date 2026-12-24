@@ -1,0 +1,65 @@
+/* Dock. Sizes derive from the dock's item size, so they follow each monitor's scale. */
+.taskbar {
+  background-color: var(--slu-std-bg-color);
+  border: 1px solid var(--mac-border);
+  box-shadow: none;
+}
+
+.taskbar[data-has-margin="true"],
+.taskbar[data-size="min-content"] {
+  border-radius: calc(var(--config-item-size) * 0.4);
+
+  > .weg-items-container {
+    border-radius: inherit;
+  }
+}
+
+/* GPU: no scroll-driven inset shadows. */
+.taskbar.horizontal > .weg-items-container,
+.taskbar.vertical > .weg-items-container {
+  animation: none;
+}
+
+/* Icons without tiles; no width/height animation and no magnification. */
+.weg-item {
+  background-color: transparent;
+  box-shadow: none;
+  transition: transform var(--mac-press) var(--mac-ease), opacity var(--mac-press) var(--mac-ease);
+
+  &:hover {
+    background-color: var(--slu-std-ui-hover-overlay);
+
+    .weg-item-icon,
+    .weg-item-canvas {
+      filter: none;
+    }
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+/* Running and focused indicators stay, as small dots. */
+.weg-item-open-sign {
+  transition: opacity var(--mac-press) var(--mac-ease);
+}
+
+.horizontal .weg-item-open-sign.weg-item-open-sign-focused {
+  width: 0.1875rem;
+}
+
+.vertical .weg-item-open-sign.weg-item-open-sign-focused {
+  height: 0.1875rem;
+}
+
+.weg-item-badge,
+.weg-item-instance-counter-badge {
+  transition: opacity var(--mac-panel) var(--mac-ease), scale var(--mac-panel) var(--mac-ease);
+}
+
+/* CPU: attention is a static highlight, not an endless pulse. */
+.weg-item-attention-indicator.weg-item-attention-indicator-flashing {
+  animation: none;
+  background-color: var(--weg-item-attention-color);
+}
